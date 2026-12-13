@@ -1,0 +1,40 @@
+name: LIVING AVATAR asset source verification
+
+on:
+  workflow_dispatch:
+    inputs:
+      acknowledge_metadata_only:
+        description: 'Confirm this run only checks public source/license pages and does not download model binaries'
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: living-avatar-asset-acquisition-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  source-verification:
+    if: ${{ inputs.acknowledge_metadata_only }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout workflow code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Record runner and perform allowlisted page/license probe
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 scripts/phase14b_runner.py
+      - name: State artifact security boundary
+        if: always()
+        run: |
+          {
+            echo '## Artifact security'
+            echo 'This repository is public. No model/archive binaries or downloadable binary artifact are produced or uploaded by this workflow. Source-page/license probe output is visible in the Actions job summary/log and is public information.'
+            echo 'A private artifact location and access policy must be verified before enabling any asset download or upload.'
+          } >> "$GITHUB_STEP_SUMMARY"
