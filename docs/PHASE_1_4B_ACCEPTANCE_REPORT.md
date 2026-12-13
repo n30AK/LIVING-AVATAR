@@ -2,7 +2,7 @@
 
 ## Current status: BLOCKED
 
-No real models were acquired or imported during setup. The selected GitHub repository is public, so this runner workflow does not download or upload GLB/ZIP binaries: the current repository integration cannot guarantee owner-only access to workflow artifacts. No synthetic model is substituted. Source-page reachability and license checks remain pending until a manually dispatched workflow actually runs.
+The manually triggered runner dispatch was attempted from the active branch but GitHub returned `HTTP 404: Not Found` for the workflow endpoint; no job/runner started. Workflow dispatch is unavailable until the workflow is registered on the default branch. No real models were acquired or imported during setup. The selected GitHub repository is public, so this runner workflow does not download or upload GLB/ZIP binaries: the current repository integration cannot guarantee owner-only access to workflow artifacts. No synthetic model is substituted. Source-page reachability and license checks remain pending until a manually dispatched workflow actually runs.
 
 | Candidate | SOURCE VERIFIED | LICENSE VERIFIED | DOWNLOADED | FILE VALIDATED | ARTIFACT STORED | IMPORTED | VISUALLY TESTED | ANIMATION TESTED | ACCEPTED |
 |---|---|---|---|---|---|---|---|---|---|

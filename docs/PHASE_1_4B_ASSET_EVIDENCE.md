@@ -2,7 +2,7 @@
 
 ## Run state
 
-Pending manual GitHub Actions dispatch. No source page has been independently retrieved by the authorized runner in this workspace yet. The owner-provided candidate facts are treated as unverified claims.
+Manual dispatch was attempted after publishing the workflow on the active development branch, but GitHub returned `HTTP 404: Not Found` for the workflow dispatch endpoint. The workflow is not registered on the repository's default branch, and no runner job started. No source page was independently retrieved. The owner-provided candidate facts are treated as unverified claims.
 
 | Candidate | Source page | License evidence | Direct file endpoint | Download / hash / size |
 |---|---|---|---|---|

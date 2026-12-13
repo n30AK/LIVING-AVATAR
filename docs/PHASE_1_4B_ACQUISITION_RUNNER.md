@@ -12,6 +12,8 @@ The repository is public. Its workflow/artifact access configuration could not b
 
 The runner must be manually dispatched with `acknowledge_metadata_only=true`. Job output is public and must contain only public source/license page information, no credentials or owner-private data. The evidence pages are written only to the ephemeral runner temp directory; no source HTML or binary artifact is persisted in this public repository.
 
-## Status at implementation
+## Dispatch attempt and exact blocker
 
-The workflow file is prepared but runner availability and source-host connectivity are **NOT VERIFIED** until GitHub accepts and executes a manual dispatch. See `PHASE_1_4B_ASSET_EVIDENCE.md` and `PHASE_1_4B_ACCEPTANCE_REPORT.md` for actual run results. No asset purchases, subscriptions, paid runners, paid APIs, database migrations, or production deployments are part of this workflow.
+The workflow and script were pushed on the active branch in commit `6883d38`. A manual `gh workflow run living-avatar-asset-acquisition.yml --ref arena/9c83c3ea-living-avatar -f acknowledge_metadata_only=true` was attempted and GitHub returned `HTTP 404: Not Found` for `/repos/n30AK/LIVING-AVATAR/actions/workflows/living-avatar-asset-acquisition.yml`. `gh workflow list --all` showed no registered workflows before dispatch. This is consistent with GitHub's workflow-dispatch requirement that the workflow be registered on the default branch; the active development branch is not the default branch. No run was created, no runner was allocated, and no source-page network request was made.
+
+The workflow must not be merged into `main` or another production branch without owner authorization. Consequently runner availability and source-host connectivity remain **NOT VERIFIED**. See the evidence and acceptance reports for exact status. No asset purchases, subscriptions, paid runners, paid APIs, database migrations, or production deployments are part of this workflow.
